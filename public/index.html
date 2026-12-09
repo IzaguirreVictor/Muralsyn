@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mural · SyncBoard</title>
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <form id="ingreso">
+    <h1>Mural</h1>
+    <p>Pega ideas, raya encima y míralo cambiar con tu equipo.</p>
+    <label>Tu nombre <input id="usuario" maxlength="20" required></label>
+    <label>Código de sala <input id="codigo" pattern="[A-Za-z0-9]{4,8}" placeholder="vacío = sala nueva"></label>
+    <button>Entrar</button>
+  </form>
+
+  <main id="app" hidden>
+    <header>
+      <strong>Sala <span id="sala"></span></strong>
+      <button data-modo="mover" class="activo">Mover</button>
+      <button data-modo="trazo">Lápiz</button>
+      <button data-modo="borrar">Borrar</button>
+      <button id="nueva">+ Nota</button>
+      <span id="conexion"></span>
+    </header>
+    <div id="lienzo">
+      <svg id="trazos" width="2000" height="1400"></svg>
+    </div>
+    <aside>
+      <h2>Conectados</h2>
+      <ul id="usuarios"></ul>
+      <h2>Métricas</h2>
+      <p id="metricas">Sin operaciones todavía</p>
+      <h2>Historial</h2>
+      <ol id="historial"></ol>
+    </aside>
+  </main>
+  <div id="aviso" role="status"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

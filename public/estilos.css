@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Trebuchet MS", sans-serif; background: #b98a5a; color: #2b2118; }
+button, input { font: inherit; padding: .4rem .7rem; border: 2px solid #2b2118; border-radius: 4px; background: #fffaf0; }
+button { cursor: pointer; }
+button.activo { background: #2b2118; color: #fffaf0; }
+[hidden] { display: none !important; }
+
+#ingreso { max-width: 22rem; margin: 12vh auto; padding: 2rem; background: #fffaf0; display: grid; gap: 1rem;
+  box-shadow: 8px 8px 0 #0003; transform: rotate(-1deg); }
+#ingreso label { display: grid; gap: .3rem; }
+
+#app { display: grid; grid-template: auto 1fr / 1fr 16rem; height: 100dvh; }
+header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .6rem; background: #fffaf0; }
+#conexion { margin-left: auto; }
+#lienzo { position: relative; overflow: auto; touch-action: none;
+  background: radial-gradient(#0000001f 1px, transparent 1px) 0 0 / 14px 14px, #c99a68; }
+#trazos { position: absolute; inset: 0; }
+polyline { fill: none; stroke: #2b2118; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+
+.nota { position: absolute; width: 170px; padding: 20px 8px 6px; box-shadow: 3px 5px 8px #0004; cursor: grab; }
+.nota::before { content: ""; position: absolute; top: 5px; left: 50%; width: 12px; height: 12px; border-radius: 50%; background: #b3261e; }
+.nota textarea { width: 100%; height: 90px; resize: none; border: 0; background: transparent; font: inherit; }
+.nota small { opacity: .65; }
+.amarillo { background: #ffe680; } .rosa { background: #ffc2d1; } .verde { background: #c8f0b0; } .celeste { background: #bfe6ff; }
+.conflicto { outline: 4px solid #b3261e; }
+
+.cursor { position: absolute; pointer-events: none; z-index: 5; background: #2b2118; color: #fff;
+  padding: 1px 6px; border-radius: 0 8px 8px 8px; font-size: .75rem; }
+aside { overflow: auto; padding: .8rem; background: #fffaf0; font-size: .85rem; }
+aside h2 { font-size: .95rem; margin: .8rem 0 .3rem; }
+#aviso { position: fixed; bottom: 1rem; left: 1rem; z-index: 10; }
+#aviso:not(:empty) { background: #b3261e; color: #fff; padding: .6rem 1rem; border-radius: 4px; }
+
+@media (max-width: 700px) {
+  #app { grid-template: auto 1fr 30dvh / 1fr; }
+}
